@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="LUMEN — An editorial dark-theme photography gallery showcasing curated works across nature, architecture, technology, and portraiture."
+  />
+  <title>LUMEN — Editorial Photography Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#gallery-main">Skip to gallery</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="LUMEN Gallery home">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">LUMEN</span>
+        <span class="brand__divider" aria-hidden="true">/</span>
+        <span class="brand__tag">Archive</span>
+      </a>
+
+      <nav class="filter-nav" aria-label="Photography categories">
+        <div
+          class="filter-list"
+          id="filter-list"
+          role="tablist"
+          aria-label="Filter photographs by category"
+        >
+          <button
+            type="button"
+            class="filter-chip is-active"
+            data-category="All"
+            aria-pressed="true"
+          >
+            <span class="filter-chip__label">All</span>
+            <span class="filter-chip__count" data-count-for="All">20</span>
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            data-category="Nature"
+            aria-pressed="false"
+          >
+            <span class="filter-chip__label">Nature</span>
+            <span class="filter-chip__count" data-count-for="Nature">5</span>
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            data-category="Architecture"
+            aria-pressed="false"
+          >
+            <span class="filter-chip__label">Architecture</span>
+            <span class="filter-chip__count" data-count-for="Architecture">5</span>
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            data-category="Technology"
+            aria-pressed="false"
+          >
+            <span class="filter-chip__label">Technology</span>
+            <span class="filter-chip__count" data-count-for="Technology">5</span>
+          </button>
+          <button
+            type="button"
+            class="filter-chip"
+            data-category="People"
+            aria-pressed="false"
+          >
+            <span class="filter-chip__label">People</span>
+            <span class="filter-chip__count" data-count-for="People">5</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="gallery-main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">Issue 01 &middot; Editorial Anthology</p>
+        <h1 class="hero__title" id="hero-title">Light, Form &amp; Quiet Contrast</h1>
+        <div class="hero__meta">
+          <p class="hero__subtitle">
+            A curated visual monograph exploring stillness, geometry, machine craft, and human presence.
+          </p>
+          <p class="hero__count" id="hero-count">20 Photographs</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-label="Curated photography grid">
+      <div class="container">
+        <p class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></p>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-state__eyebrow">Archive Empty</p>
+          <h2 class="empty-state__title">No photographs match this filter</h2>
+          <p class="empty-state__desc">
+            Select another discipline from the navigation bar or return to the full collection.
+          </p>
+          <button type="button" class="empty-state__reset" id="reset-filter-btn">
+            Show All Works
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__brand">LUMEN &mdash; Visual Archive</p>
+      <p class="footer__meta">
+        CodeAlpha Frontend Task 01 &middot; Navigate lightbox with &larr; &rarr; and Esc
+      </p>
+    </div>
+  </footer>
+
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Fullscreen photograph viewer"
+    hidden
+  >
+    <div class="lightbox__topbar">
+      <p class="lightbox__counter" id="lightbox-counter">1 / 20</p>
+      <button
+        type="button"
+        class="lightbox__btn lightbox__btn--close"
+        id="lightbox-close"
+        aria-label="Close lightbox"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path
+            d="M18 6L6 18M6 6l12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox__stage" id="lightbox-stage">
+      <button
+        type="button"
+        class="lightbox__btn lightbox__btn--prev"
+        id="lightbox-prev"
+        aria-label="Previous photograph"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path
+            d="M15 18l-6-6 6-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <figure class="lightbox__figure" id="lightbox-figure">
+        <div class="lightbox__media" id="lightbox-media">
+          <img
+            class="lightbox__img"
+            id="lightbox-img"
+            src=""
+            alt=""
+            decoding="async"
+            loading="eager"
+          />
+        </div>
+        <figcaption class="lightbox__caption" id="lightbox-caption">
+          <span class="lightbox__category" id="lightbox-category"></span>
+          <span class="lightbox__title" id="lightbox-title"></span>
+        </figcaption>
+      </figure>
+
+      <button
+        type="button"
+        class="lightbox__btn lightbox__btn--next"
+        id="lightbox-next"
+        aria-label="Next photograph"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path
+            d="M9 18l6-6-6-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</body>
+</html>
+
